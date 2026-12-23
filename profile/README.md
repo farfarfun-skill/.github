@@ -19,13 +19,13 @@ Issue、PR 与规范变更均应提交至本组织。如需批量安装 Skill（
 
 | 仓库 | 职责 |
 | --- | --- |
-| [engineering](https://github.com/farfarfun-skill/engineering) | Flutter 与 Rust 应用架构、Python 和 Java 开发、服务发布、Bash、多仓编排 |
+| [engineering](https://github.com/farfarfun-skill/engineering) | 通用三层应用架构、Python 和 Java 开发、服务发布、Bash、多仓编排 |
 | [project-manager](https://github.com/farfarfun-skill/project-manager) | 项目生命周期、目录结构、GitHub 仓库规范 |
 | [paperclip-governance](https://github.com/farfarfun-skill/paperclip-governance) | Paperclip 执行隔离与任务协调 |
 | [.github](https://github.com/farfarfun-skill/.github) | 组织主页、Skill 导航与发布工具 |
 
 ```bash
-npx skills add farfarfun-skill/engineering --skill rust-app-architecture
+npx skills add farfarfun-skill/engineering --skill app-architecture
 ```
 
 服务工程规范通过相对路径共享参考文档。离线使用时可通过 `--skill '*'` 安装整个工程集合。

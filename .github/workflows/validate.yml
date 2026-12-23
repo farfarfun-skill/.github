@@ -1,0 +1,24 @@
+name: Validate skill directory
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 4 * * 1'
+permissions:
+  contents: read
+jobs:
+  directory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare published skills with the directory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ./scripts/publish.sh --workspaces-dir "$RUNNER_TEMP/repos" | tee manifest
+          awk '/^  npx skills add / {print $4, $6}' manifest | sort > actual
+          sed -nE 's@.*github.com/(farfarfun-skill/[^/]+)/blob/[^/]+/skills/([^/]+)/SKILL.md.*@\1 \2@p' docs/skill-router.md | sort > expected
+          test -s actual
+          diff -u expected actual
+          test -z "$(cut -d' ' -f2 actual | sort | uniq -d)"

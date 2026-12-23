@@ -1,19 +1,25 @@
-# .github
+# farfarfun-skill
 
-farfarfun-skill 组织的 Community Health Files 仓库，承载组织主页所展示的 profile README，本身不包含可安装的 Skill。
+[组织主页](profile/README.md) · [Skill 导航](docs/skill-router.md) · [发布脚本](scripts/publish.sh)
 
-## Install
+## 维护与发布
 
-无需安装。本仓库为 GitHub 特殊仓库，[`profile/README.md`](profile/README.md) 会自动渲染至 [组织主页](https://github.com/farfarfun-skill)。
+在所属仓库的 `skills/<name>/SKILL.md` 维护规范，在导航中维护对应的链接和适用场景。项目管理、软件工程和 Paperclip 各自独立发布。导航检查会比对实际安装清单，发现遗漏或重名时失败。
 
-## Usage
+使用 Bash、Git 和已登录的 GitHub CLI 运行以下命令。
 
-如需新增或修改组织主页的展示内容，直接编辑 [`profile/README.md`](profile/README.md) 并提交即可。
+```bash
+git clone https://github.com/farfarfun-skill/.github.git farfarfun-skill-infra
+cd farfarfun-skill-infra
+./scripts/publish.sh --workspaces-dir "$(mktemp -d)"
+```
 
-新增或调整 Skill 时，需同步更新两处手工维护的清单：本仓库 `profile/README.md` 中的「仓库总览」表，以及 [`skill-router`](https://github.com/farfarfun-skill/skill-router) 的路由表。两者均不会自动跟随各仓库变化。
+脚本校验公开、未归档的源仓库并输出安装命令。默认工作区为当前仓库的父目录。已有检出会直接复用，如需核对远端请使用空目录。
 
-## 关于组织
+- `--org` 指定源组织，默认为 farfarfun-skill。
+- `--register` 会在本机运行 npx skills add 并产生安装遥测。
+- `--mirror-to farfarfun-skills` 会创建或同步 GitHub fork，镜像使用 `组织--仓库` 命名。
 
-本仓库属于 [farfarfun-skill](https://github.com/farfarfun-skill) —— [farfarfun](https://github.com/farfarfun) 旗下的 AI Agent Skill 产品线子组织，也是全部自研 Skill 的源头。组织内各仓库分别聚焦一个治理域，把原本依赖人工评审的规范，转化为 Agent 可直接调用的确定性检查器与工作流；issue、PR 与规范变更均在此处提交。
+## 迁移
 
-本仓库在其中只承担组织主页的展示职责，不含任何 Skill。要确认某个任务该用哪个 Skill，先查 [`skill-router`](https://github.com/farfarfun-skill/skill-router)；需要批量安装或通过 Gitee 访问，请前往镜像组织 [farfarfun-skills](https://github.com/farfarfun-skills)。
+service-governance 已更名为 engineering，接收 lang-spec-hub 和 rust-app-architecture 的 Skill。原 skill-router 与 publish-skill 的入口已移至本仓库，旧仓库只保留历史。

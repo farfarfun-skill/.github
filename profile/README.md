@@ -13,63 +13,28 @@
 
 Issue、PR 与规范变更均应提交至本组织。如需批量安装 Skill（含社区项目）或通过 Gitee 访问，请前往聚合镜像组织 [farfarfun-skills](https://github.com/farfarfun-skills)。
 
-> 🧭 **不确定该选哪个 Skill？** 请先查阅 [`skill-router`](https://github.com/farfarfun-skill/skill-router)：该路由表汇总了全组织 10 个 Skill 的归属仓库、适用场景与调用方式。
+[按任务查找 Skill](https://github.com/farfarfun-skill/.github/blob/master/docs/skill-router.md) · [发布与校验](https://github.com/farfarfun-skill/.github)
 
----
+## 仓库与安装
 
-## 📦 仓库总览
-
-### 含 Skill 的仓库
-
-| 仓库 | 定位 | 包含的 Skill | 适用场景 |
-| --- | --- | --- | --- |
-| [`project-manager`](https://github.com/farfarfun-skill/project-manager) | 项目全生命周期治理 | `project-manager`、`project-structure-governance`、`github-repo-standards` | 检查 PRD、设计、技术方案、测试、发布与复盘产物；审计仓库目录结构与命名；审计默认分支、README 与 GitHub 元信息 |
-| [`service-governance`](https://github.com/farfarfun-skill/service-governance) | 服务工程规范 | `service-release-governance`、`bash-service-guide`、`submodule-workspace-governance`（另同步 `lang-spec-hub` 语言规范） | 约束服务通过正式包发布与启动；统一 Bash 生命周期脚本；编排 `apps/` 下的多仓库子模块 |
-| [`lang-spec-hub`](https://github.com/farfarfun-skill/lang-spec-hub) | 多语言开发规范 | `python-development-standards`、`java-development-standards` | Python 与 Java 的代码实现与审查，优先遵循项目既有版本与工具链 |
-| [`paperclip-governance`](https://github.com/farfarfun-skill/paperclip-governance) | Paperclip 平台治理 | `isolate-paperclip-work`、`paperclip-task-coordinator` | 隔离 Paperclip 执行边界；按任务与 Agent 维度生成未完成工作报表 |
-
-### 导航、发布与组织配置
-
-| 仓库 | 作用 |
+| 仓库 | 职责 |
 | --- | --- |
-| [`skill-router`](https://github.com/farfarfun-skill/skill-router) | 全组织 Skill 路由表，选择 Skill 的统一入口 |
-| [`publish-skill`](https://github.com/farfarfun-skill/publish-skill) | 发布工具：校验各仓库 `SKILL.md`、生成 `npx skills add` 安装清单，并按需镜像至 `farfarfun-skills` |
-| [`.github`](https://github.com/farfarfun-skill/.github) | 本组织主页（`profile/README.md`）与公共配置（不含可安装 Skill） |
-
-> `service-governance` 中的 `python-development-standards` 与 `java-development-standards` 是由 `lang-spec-hub` 同步而来的副本，便于服务类 Skill 就近引用；权威版本位于 `lang-spec-hub`，规范变更请在该仓库提交。
-
----
-
-## 🧭 如何选择仓库
-
-- 建立**项目管理与交付质量**门禁：从 [`project-manager`](https://github.com/farfarfun-skill/project-manager) 入手，它是其余仓库相互引用的基线。
-- 处理**服务发布、启动脚本或多仓库编排**：使用 [`service-governance`](https://github.com/farfarfun-skill/service-governance)。
-- 编写或审查 **Python / Java 代码**：使用 [`lang-spec-hub`](https://github.com/farfarfun-skill/lang-spec-hub)。
-- 在 **Paperclip 平台**执行任务：先安装 [`paperclip-governance`](https://github.com/farfarfun-skill/paperclip-governance) 建立执行边界，再按需配合 `project-manager`。
-
-多个仓库可同时安装，各 Skill 之间仅通过文档相互引用，不存在路径耦合。
-
-## 📐 通用约定与安装
-
-- 全部 Skill 面向 Codex / Claude Code 等编码 Agent 设计，统一以软链接方式安装至 `${CODEX_HOME:-$HOME/.codex}/skills/`。
-- 检查器统一输出 `allow`、`revise`、`block` 三种状态，用于判定结构化产物是否满足门禁要求，不替代人工业务决策。
-- 各仓库的 `skills/<name>/SKILL.md` 为对应 Skill 的唯一权威说明，README 仅承担导航作用。
+| [engineering](https://github.com/farfarfun-skill/engineering) | Flutter 与 Rust 应用架构、Python 和 Java 开发、服务发布、Bash、多仓编排 |
+| [project-manager](https://github.com/farfarfun-skill/project-manager) | 项目生命周期、目录结构、GitHub 仓库规范 |
+| [paperclip-governance](https://github.com/farfarfun-skill/paperclip-governance) | Paperclip 执行隔离与任务协调 |
+| [.github](https://github.com/farfarfun-skill/.github) | 组织主页、Skill 导航与发布工具 |
 
 ```bash
-git clone https://github.com/farfarfun-skill/<repo>.git
-cd <repo>
-
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-for skill in skills/*; do
-  ln -s "$(pwd)/$skill" "${CODEX_HOME:-$HOME/.codex}/skills/$(basename "$skill")"
-done
+npx skills add farfarfun-skill/engineering --skill rust-app-architecture
 ```
+
+服务工程规范通过相对路径共享参考文档。离线使用时可通过 `--skill '*'` 安装整个工程集合。
 
 具体依赖要求（例如 `project-manager` 需要 PyYAML）请参见各仓库 README。
 
 ## 🔁 镜像与分发
 
-本组织含 `skills/` 的仓库由 [`publish-skill`](https://github.com/farfarfun-skill/publish-skill) 镜像至聚合组织 [farfarfun-skills](https://github.com/farfarfun-skills)，并进一步同步至 Gitee 组织 [farfarfun-skills](https://gitee.com/farfarfun-skills)，镜像仓库统一命名为 `farfarfun-skill--<repo>`。
+本组织含 `skills/` 的仓库由 [发布脚本](https://github.com/farfarfun-skill/.github/blob/master/scripts/publish.sh) 镜像至聚合组织 [farfarfun-skills](https://github.com/farfarfun-skills)，并进一步同步至 Gitee 组织 [farfarfun-skills](https://gitee.com/farfarfun-skills)，镜像仓库统一命名为 `farfarfun-skill--<repo>`。
 
 | 使用场景 | 对应位置 |
 | --- | --- |

@@ -22,4 +22,4 @@ cd farfarfun-skill-infra
 
 ## 迁移
 
-service-governance 已更名为 engineering，接收 lang-spec-hub 和 rust-app-architecture 的 Skill。架构规范现用名为 [app-architecture](https://github.com/farfarfun-skill/engineering/tree/master/skills/app-architecture)。原 skill-router 与 publish-skill 的入口已移至本仓库，旧仓库只保留历史。
+service-governance 已更名为 engineering，接收 lang-spec-hub 和 rust-app-architecture 的 Skill。架构规范现用名为 [app-architecture](https://github.com/farfarfun-skill/engineering/tree/master/skills/app-architecture)。原 skill-router 与 publish-skill 的入口已移至本仓库，旧仓库已删除，请更新安装命令和书签。
